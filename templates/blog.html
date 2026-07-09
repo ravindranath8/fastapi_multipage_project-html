@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Our Blog</h1>
+    <p>Stay updated with our latest posts. You can also access them via our <a href="/api/blog">API</a>.</p>
+    <ul>
+        {% for post in posts %}
+            <li class="post-preview">
+                <h3><a href="/blog/{{ post.id }}">{{ post.title }}</a></h3>
+                <p><small>{{ post.date }}</small></p>
+                <p>{{ post.content | truncate(100) }}...</p>
+                <p><a href="/blog/{{ post.id }}">Read more</a></p>
+            </li>
+        {% endfor %}
+    </ul>
+    <p>Want to contribute? <a href="/contact">Get in touch</a>.</p>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Welcome to the Home Page</h1>
+    <p>This is a multi-page FastAPI application with a blog, team, and services.</p>
+
+    <p>
+        Explore our 
+        <a href="/services" class="nav-link">services</a>, 
+        read our <a href="/blog" class="nav-link">blog</a>, 
+        meet our <a href="/team" class="nav-link">team</a>, 
+        or <a href="/contact" class="nav-link">contact us</a>.
+    </p>
+
+    {% if recent_posts %}
+        <h2>Recent Blog Post</h2>
+        <div class="post-preview">
+            <h3><a href="/blog/{{ recent_posts[0].id }}">{{ recent_posts[0].title }}</a></h3>
+            <p>{{ recent_posts[0].content[:100] }}{% if recent_posts[0].content|length > 100 %}...{% endif %}</p>
+            <p><a href="/blog/{{ recent_posts[0].id }}">Read more</a></p>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Contact Us</h1>
+    {% if message %}
+        <p class="success">{{ message }}</p>
+    {% endif %}
+    <form method="post" action="/contact">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+    <p>Want to know more? Check out our <a href="/about">about page</a>.</p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Our Services</h1>
+    <p>Below is a list of our services. You can also access them via our <a href="/api/services">API</a>.</p>
+    <ul>
+        {% for item in items %}
+            <li>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+    <p>Interested in our work? <a href="/contact">Contact us</a> for inquiries.</p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Our Team</h1>
+    <p>Meet the people behind our projects. You can also access team info via our <a href="/api/team">API</a>.</p>
+    <ul>
+        {% for member in members %}
+            <li>
+                <h3>{{ member.name }} - {{ member.role }}</h3>
+                <p>{{ member.bio }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+    <p>Want to join us? <a href="/contact">Get in touch</a>.</p>
+{% endblock %}
